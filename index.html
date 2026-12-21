@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vidio</title>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--bg:#0f0f0f;--c:#1c1c1c;--t:#f1f1f1;--m:#999;--a:#ff2d55}
+body{background:var(--bg);color:var(--t);font:14px system-ui,sans-serif;padding-bottom:60px}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;background:var(--c);border:1px solid #333;border-radius:8px;padding:10px;margin:4px 0}
+.b{background:var(--a);border:0;border-radius:20px;padding:8px 16px;cursor:pointer;color:#fff}
+.b.g{background:#333}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#111;border-top:1px solid #222;padding-bottom:env(safe-area-inset-bottom);z-index:9}
+nav a{flex:1;text-align:center;padding:8px 0;color:var(--m);cursor:pointer;font-size:12px}
+nav a.on{color:var(--t)}
+.p{padding:12px}.row{display:flex;gap:10px;align-items:center}
+.card{margin-bottom:18px;cursor:pointer}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#222;display:block}
+.av{width:36px;height:36px;border-radius:50%;background:#333 center/cover;flex:none}
+.m{color:var(--m);font-size:12px}.bv{color:#3ea6ff;margin-left:3px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.sh{height:calc(100dvh - 60px);overflow-y:scroll;scroll-snap-type:y mandatory}
+.sh section{height:100%;scroll-snap-align:start;position:relative;background:#000}
+.sh video{width:100%;height:100%;object-fit:contain}
+.ov{position:absolute;left:12px;right:70px;bottom:16px;text-shadow:0 1px 3px #000}
+.lk{position:absolute;right:10px;bottom:90px;background:#0006;border:0;border-radius:24px;padding:10px;font-size:16px}
+:root{--bg:#1c1d21;--c:#26282d;--t:#e9e9ec;--m:#9b9ea6;--g:#34363c;--ln:#34363c}
+[data-th=light]{--bg:#f4f5f7;--c:#fff;--t:#1b1c1f;--m:#686b73;--g:#e3e5e9;--ln:#d9dbe0}
+.b.g{background:var(--g);color:var(--t)}nav{background:var(--c);border-color:var(--ln)}
+input,select,textarea{border-color:var(--ln)}.card img,.av{background-color:var(--g)}
+.ov,.lk{color:#fff}
+.ic{vertical-align:middle;flex:none;transition:transform .2s,fill .2s,stroke .2s}
+.ic.on{fill:var(--a);stroke:var(--a);animation:pop .4s}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes fin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes rot{to{transform:rotate(1turn)}}
+body{transition:background .3s,color .3s}
+h2{background:linear-gradient(135deg,#ff2d55,#ff9a3d);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:28px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,#ff2d55,#ff6a3d);transition:transform .15s,filter .2s}
+.b:active{transform:scale(.94)}.b:hover{filter:brightness(1.1)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 3px #ff2d5533}
+#app>:not(.card){animation:fin .35s ease both}
+.card{margin:0 12px 20px;animation:fin .45s ease both}.grid .card{margin:0}
+.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(n+4){animation-delay:.18s}
+.card img{border-radius:14px;transition:transform .25s}.card:active img{transform:scale(.97)}
+.msg{animation:fin .25s ease both}
+.sp{width:28px;height:28px;border:3px solid var(--g);border-top-color:var(--a);border-radius:50%;animation:rot .7s linear infinite;margin:48px auto}
+nav{background:color-mix(in srgb,var(--c) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav a{display:flex;flex-direction:column;align-items:center;gap:3px;transition:color .2s}
+nav a i{line-height:0;display:block}nav a span{font-size:11px}
+nav a.on{color:var(--a)}nav a.on .ic{transform:translateY(-2px) scale(1.12)}
+svg.bv{margin-left:4px;vertical-align:-3px}
+.lk{display:flex;flex-direction:column;align-items:center;gap:2px;backdrop-filter:blur(8px)}
+.ov,.lk{z-index:2}
+nav a{position:relative}nav a.dot::after{content:"";position:absolute;top:4px;right:calc(50% - 16px);width:9px;height:9px;border-radius:50%;background:var(--a)}
+.sh section::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(transparent,#000a);pointer-events:none}
+.sh section.ps::before{content:"";position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;z-index:2;pointer-events:none;animation:pop .3s;background:#0007 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/36px no-repeat}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="app"></div>
+<nav style="display:none">
+<a data-v="home" onclick="go('home')"><i data-i="home"></i><span>Home</span></a>
+<a data-v="shorts" onclick="go('shorts')"><i data-i="shorts"></i><span>Shorts</span></a>
+<a data-v="upload" onclick="go('upload')"><i data-i="plus"></i><span>Upload</span></a>
+<a data-v="chats" onclick="go('chats')"><i data-i="chat"></i><span>Chat</span></a>
+<a data-v="prof" onclick="go('prof',auth.currentUser.uid)"><i data-i="user"></i><span>Akun</span></a>
+</nav>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// ====== ISI INI ======
+const CFG={apiKey:"AIzaSyB_XgqJ13gAM5i31uI-_Zef2SvSkxE-hDc",authDomain:"restviddata.firebaseapp.com",projectId:"restviddata",storageBucket:"restviddata.firebasestorage.app",messagingSenderId:"49056782842",appId:"1:49056782842:web:b1df8cd6bb07ce80c12c43"};
+const API="https://video.aldx.my.id/api";
+// =====================
+document.documentElement.dataset.th=localStorage.th||'dark';
+firebase.initializeApp(CFG);
+const auth=firebase.auth(),db=firebase.firestore(),FV=firebase.firestore.FieldValue;
+const $=s=>document.querySelector(s),A=$('#app');
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const IC={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',shorts:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8.5 5.5 3.5-5.5 3.5z"/>',plus:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',heart:'<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/>',settings:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',back:'<path d="m15 5-7 7 7 7"/>',send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',flame:'<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.2 1 2 2 2 0-3-1-5 1-8z"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M22 20a7 7 0 0 0-4-6.3"/>'};
+Object.assign(IC,{search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',comment:'<path d="M4 5h16v11H9l-5 4z"/>',userplus:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/>',check:'<path d="m5 12 5 5 9-10"/>',image:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>'});
+const pu=(u,r)=>u[r]||u[720]||u[360]||Object.values(u)[0];
+const fid=(a,b)=>a<b?a+'_'+b:b+'_'+a;
+const ic=(n,s=22,on)=>`<svg class="ic${on?' on':''}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+const hb=(on,n)=>ic('heart',20,on)+'<span>'+n+'</span>';
+document.querySelectorAll('[data-i]').forEach(x=>x.innerHTML=ic(x.dataset.i));
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const UC={};
+async function gu(id){if(UC[id])return UC[id];const d=await db.collection('users').doc(id).get();if(!d.exists)return{nick:'?',followers:0};return UC[id]=d.data()}
+const bv=u=>u.followers>=1000?'<svg class="bv" viewBox="0 0 24 24" width="15" height="15" aria-label="Terverifikasi"><circle cx="12" cy="12" r="11" fill="#3ea6ff"/><path d="m7 12.5 3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>':'';
+async function who(){
+ for(const x of document.querySelectorAll('[data-u]')){const u=await gu(x.dataset.u);x.innerHTML=e(u.nick)+bv(u)}
+ for(const x of document.querySelectorAll('[data-a]')){const u=await gu(x.dataset.a);if(u.photo)x.style.backgroundImage='url('+u.photo+')'}
+}
+async function vids(t){const s=await db.collection('videos').where('type','==',t).limit(100).get();return shuf(s.docs.map(d=>({id:d.id,...d.data()})).filter(v=>!BL.has(v.uid)))}
+const tags=v=>(v.tags||[]).map(t=>`<a style="color:#3ea6ff;cursor:pointer" data-t="${e(t)}" onclick="event.stopPropagation();go('search','#'+this.dataset.t)">#${e(t)}</a>`).join(' ');
+const card=v=>`<div class="card" onclick="go('watch','${v.id}')"><img src="${e(v.thumb)}" loading="lazy"><div class="row p"><div class="av" data-a="${v.uid}" onclick="event.stopPropagation();go('prof','${v.uid}')"></div><div><b>${e(v.title)}</b><div class="m"><span data-u="${v.uid}"></span> · ${ic('heart',12)} ${v.likes||0}</div></div></div></div>`;
+const card2=v=>`<div class="card" onclick="go('watch','${v.id}')"><img src="${e(v.thumb)}" loading="lazy"><b>${e(v.title)}</b><div class="m">${ic('heart',12)} ${v.likes||0}</div></div>`;
+
+let unsub=null;
+const R={home,shorts,upload,prof,watch,setting,info,chats,chat,manage,search,friends,hist,reps};
+function go(v,a){if(unsub){unsub();unsub=null}CURCHAT='';if(v=='chats')$('nav [data-v=chats]').classList.remove('dot');R[v](a);document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('on',x.dataset.v==(v=='chat'||v=='manage'||v=='friends'?'chats':v)));window.scrollTo(0,0)}
+
+// ---------- Auth ----------
+let reg=false;
+function login(){$('nav').style.display='none';A.innerHTML=`<div class="p" style="max-width:380px;margin:12vh auto"><h2>Vidio</h2><p class="m">${reg?'Buat akun':'Masuk'}</p>${reg?'<input id="nn" placeholder="Nickname">':''}<input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password"><button class="b" style="width:100%;margin-top:8px" onclick="sub()">${reg?'Daftar':'Masuk'}</button><button class="b g" style="width:100%;margin-top:8px" onclick="gl()">Masuk dengan Google</button><p class="m" style="margin-top:12px;cursor:pointer" onclick="reg=!reg;login()">${reg?'Sudah punya akun? Masuk':'Belum punya akun? Daftar'}</p><p class="m" id="er" style="color:#f66"></p></div>`}
+async function sub(){try{const em=$('#em').value,pw=$('#pw').value;if(reg){const nn=$('#nn').value.trim();if(!nn)return;const c=await auth.createUserWithEmailAndPassword(em,pw);await db.collection('users').doc(c.user.uid).set({nick:nn.slice(0,30),nl:nn.slice(0,30).toLowerCase(),followers:0,ts:Date.now()})}else await auth.signInWithEmailAndPassword(em,pw)}catch(x){$('#er').textContent=x.message}}
+async function gl(){try{const c=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()),r=db.collection('users').doc(c.user.uid);if(!(await r.get()).exists)await r.set((()=>{const n=(c.user.displayName||'User').slice(0,30);return{nick:n,nl:n.toLowerCase(),followers:0,ts:Date.now()}})())}catch(x){$('#er').textContent=x.message}}
+let ISADM=false,CVO='',BL=new Set(),CURCHAT='',UNCH=null,NT=Date.now();auth.onAuthStateChanged(u=>{if(u){db.collection('config').doc('roles').get().then(d=>{ISADM=d.exists&&(d.data().admins||[]).includes(u.uid)}).catch(()=>{});$('nav').style.display='flex';db.collection('blocks').where('a','==',u.uid).get().then(x=>{BL=new Set(x.docs.map(d=>d.data().b))}).catch(()=>{}).finally(()=>go('home'));watchChats(u.uid)}else{if(UNCH)UNCH();login()}});
+
+// ---------- Home (video panjang, acak) ----------
+async function home(m){
+ A.innerHTML='<div class="sp"></div>';let vs;m=m||'';
+ if(m=='f'){const me=auth.currentUser.uid,f=await db.collection('follows').where('a','==',me).limit(30).get(),ids=f.docs.map(d=>d.data().b);vs=[];
+  for(let i=0;i<ids.length;i+=10){const x=await db.collection('videos').where('uid','in',ids.slice(i,i+10)).limit(30).get();x.docs.forEach(d=>vs.push({id:d.id,...d.data()}))}
+  vs=vs.filter(v=>v.type=='long').sort((a,b)=>b.ts-a.ts)}
+ else{vs=await vids('long');if(m=='t')vs.sort((a,b)=>(b.likes||0)-(a.likes||0))}
+ const bt=(k,l)=>`<button class="b ${m==k?'':'g'}" onclick="home('${k}')">${l}</button>`;
+ A.innerHTML=`<div class="row p" style="overflow-x:auto">${bt('','Untuk Kamu')}${bt('f','Mengikuti')}${bt('t',ic('flame',16)+' Trending')}<button class="b g" style="margin-left:auto" onclick="go('search')">${ic('search',18)}</button></div>`+(vs.map(card).join('')||'<p class="p m">Belum ada video.</p>');who()}
+
+// ---------- Tonton ----------
+async function watch(id){
+ const d=await db.collection('videos').doc(id).get();if(!d.exists)return go('home');
+ const v=d.data(),me=auth.currentUser.uid,u=await gu(v.uid),res=localStorage.res||'720',src=pu(v.urls,res);
+ const lk=(await d.ref.collection('likes').doc(me).get()).exists,fo=(await db.collection('follows').doc(me+'_'+v.uid).get()).exists;
+ A.innerHTML=`<video src="${e(src)}" poster="${e(v.thumb)}" controls autoplay playsinline style="width:100%;background:#000;max-height:60vh"></video>
+ <div class="p"><h3>${e(v.title)}</h3><div class="m">${v.views||0}x ditonton</div><div class="m">${tags(v)}</div>
+ <div class="row" style="margin:10px 0"><div class="av" data-a="${v.uid}" onclick="go('prof','${v.uid}')"></div><div style="flex:1" onclick="go('prof','${v.uid}')"><b data-u="${v.uid}"></b><div class="m" id="fc">${u.followers||0} pengikut</div></div>
+ ${v.uid!=me?`<button class="b ${fo?'g':''}" id="fb" onclick="fol('${v.uid}')">${fo?'Mengikuti':'Ikuti'}</button>`:''}
+ <button class="b g" onclick="like('${id}',this)">${hb(lk,v.likes||0)}</button></div>
+ <p>${e(v.desc)}</p>${v.uid==me||ISADM?`<div class="row" style="margin:8px 0"><button class="b g" onclick="vdel('${id}')">${ic('trash',16)} Hapus</button>${v.uid==me?`<button class="b g" onclick="vedit('${id}')">${ic('edit',16)} Edit</button>`:''}</div>`:''}${v.uid!=me?`<button class="b g" onclick="report('video','${id}')">Laporkan</button>`:''}<h4 style="margin:14px 0 6px">Komentar</h4>
+ <div class="row"><input id="ci" placeholder="Tulis komentar…"><button class="b" onclick="cmt('${id}')">Kirim</button></div><div id="cl"></div></div>
+ <div class="p" id="rec"></div>`;
+ who();loadC(id,v.uid);viewed(id);
+ const r=(await vids('long')).filter(x=>x.id!=id).slice(0,10);$('#rec').innerHTML='<h4>Rekomendasi</h4>'+r.map(card).join('');who()}
+async function like(id,b){const me=auth.currentUser.uid,r=db.collection('videos').doc(id),l=r.collection('likes').doc(me),on=(await l.get()).exists,n=parseInt(b.textContent.replace(/\D/g,''))||0;
+ const bt=db.batch();
+ if(on){bt.delete(l);bt.update(r,{likes:FV.increment(-1)});await bt.commit();b.innerHTML=hb(0,n-1)}else{bt.set(l,{t:Date.now()});bt.update(r,{likes:FV.increment(1)});await bt.commit();b.innerHTML=hb(1,n+1)}}
+async function fol(t){const me=auth.currentUser.uid,r=db.collection('follows').doc(me+'_'+t),on=(await r.get()).exists,u=await gu(t),b=db.batch();
+ if(on){b.delete(r);b.update(db.collection('users').doc(t),{followers:FV.increment(-1)});u.followers--}
+ else{b.set(r,{a:me,b:t});b.update(db.collection('users').doc(t),{followers:FV.increment(1)});u.followers++}
+ await b.commit();const fb=$('#fb');if(fb){fb.textContent=on?'Ikuti':'Mengikuti';fb.classList.toggle('g',!on)}
+ const fc=$('#fc');if(fc)fc.textContent=u.followers+' pengikut';who()}
+async function loadC(id,vo){const me=auth.currentUser.uid;if(vo)CVO=vo;vo=CVO;const s=await db.collection('videos').doc(id).collection('comments').orderBy('t','desc').limit(50).get();
+ $('#cl').innerHTML=s.docs.map(d=>{const c=d.data();return`<div class="row" style="margin:10px 0;align-items:flex-start"><div class="av" data-a="${c.uid}"></div><div style="flex:1"><b class="m" data-u="${c.uid}"></b><div>${e(c.text)}</div></div>${c.uid==me||vo==me||ISADM?`<button class="b g" style="padding:4px 8px" onclick="cdel('${id}','${d.id}')">${ic('trash',14)}</button>`:''}</div>`}).join('');who()}
+async function cmt(id){const i=$('#ci'),t=i.value.trim();if(!t)return;await db.collection('videos').doc(id).collection('comments').add({uid:auth.currentUser.uid,text:t.slice(0,500),t:Date.now()});i.value='';loadC(id)}
+async function cdel(id,c){await db.collection('videos').doc(id).collection('comments').doc(c).delete();loadC(id)}
+
+async function vdel(id){if(!confirm('Hapus video ini? File di server ikut terhapus.'))return;const tk=await auth.currentUser.getIdToken(),r=await fetch(API+'/delete',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({id})});if(!r.ok)return alert('Gagal: '+await r.text());go('prof',auth.currentUser.uid)}
+async function vedit(id){const r=db.collection('videos').doc(id),v=(await r.get()).data(),t=prompt('Judul',v.title);if(t==null)return;const d=prompt('Deskripsi',v.desc||'');if(d==null)return;const g=prompt('Hashtag (pisahkan koma)',(v.tags||[]).join(','));if(g==null)return;
+ const ti=t.trim().slice(0,150)||v.title;await r.update({title:ti,tl:ti.toLowerCase(),desc:d.trim(),tags:g.split(',').map(x=>x.trim().replace(/^#/,'').toLowerCase()).filter(Boolean)});go('watch',id)}
+
+// ---------- Shorts (acak, tap = pause) ----------
+async function shorts(){
+ A.innerHTML='<div class="sp"></div>';const vs=await vids('short'),res=localStorage.res||'720';
+ A.innerHTML='<div class="sh">'+(vs.map(v=>`<section><video loop playsinline preload="metadata" data-s="${e(pu(v.urls,res))}" poster="${e(v.thumb)}"></video><div class="ov"><div class="row" onclick="event.stopPropagation();go('prof','${v.uid}')"><div class="av" data-a="${v.uid}"></div><b data-u="${v.uid}"></b></div><p>${e(v.title)}</p><div>${tags(v)}</div></div><button class="lk" onclick="event.stopPropagation();like('${v.id}',this)">${hb(0,v.likes||0)}</button><button class="lk" style="bottom:155px" onclick="event.stopPropagation();go('watch','${v.id}')">${ic('comment',20)}<span>Komentar</span></button></section>`).join('')||'<p class="p">Belum ada shorts.</p>')+'</div>';
+ who();
+ const io=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target.querySelector('video');if(x.isIntersecting){if(!v.src)v.src=v.dataset.s;v.play().catch(()=>{v.muted=true;v.play()})}else v.pause()}),{threshold:.7});
+ document.querySelectorAll('.sh section').forEach(s=>{io.observe(s);s.onclick=()=>{const v=s.querySelector('video');v.paused?v.play():v.pause();s.classList.toggle('ps',v.paused)}})}
+
+// ---------- Upload ke VPS ----------
+function upload(){A.innerHTML=`<div class="p"><h3>Upload</h3><select id="ty"><option value="long">Video panjang</option><option value="short">Shorts</option></select><input id="ti" placeholder="Judul / caption"><textarea id="de" rows="3" placeholder="Deskripsi (video panjang)"></textarea><input id="tg" placeholder="Hashtag, pisahkan koma"><label class="m">Video</label><input id="fv" type="file" accept="video/*"><label class="m">Thumbnail (opsional)</label><input id="ft" type="file" accept="image/*"><button class="b" style="margin-top:10px" onclick="doUp()">Upload</button><p class="m" id="us"></p></div>`}
+function doUp(){const f=$('#fv').files[0];if(!f)return alert('Pilih video dulu');
+ auth.currentUser.getIdToken().then(tk=>{const fd=new FormData();fd.append('type',$('#ty').value);fd.append('video',f);const t=$('#ft').files[0];if(t)fd.append('thumb',t);
+  const x=new XMLHttpRequest();x.open('POST',API+'/upload');x.setRequestHeader('Authorization','Bearer '+tk);
+  x.upload.onprogress=p=>$('#us').textContent='Mengunggah '+(p.loaded/p.total*100|0)+'%';
+  x.onload=async()=>{if(x.status!=200)return $('#us').textContent='Gagal: '+x.responseText;const r=JSON.parse(x.responseText);
+   await db.collection('videos').add({type:$('#ty').value,title:$('#ti').value.trim()||'Tanpa judul',tl:($('#ti').value.trim()||'tanpa judul').toLowerCase(),desc:$('#de').value.trim(),tags:$('#tg').value.split(',').map(s=>s.trim().replace(/^#/,'').toLowerCase()).filter(Boolean),uid:auth.currentUser.uid,urls:r.urls,thumb:r.thumb,likes:0,ts:Date.now()});
+   go('prof',auth.currentUser.uid)};
+  x.onerror=()=>$('#us').textContent='Server tidak terjangkau';x.send(fd)})}
+
+// ---------- Profil ----------
+async function prof(id){
+ const me=auth.currentUser.uid,u=await gu(id),own=id==me;
+ const s=await db.collection('videos').where('uid','==',id).get(),vs=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.likes||0)-(a.likes||0));
+ const fo=!own&&(await db.collection('follows').doc(me+'_'+id).get()).exists,fl=ic('userplus',16)+' '+['Tambah teman','Terkirim (batalkan)','Terima teman','Berteman (hapus)'][own?0:await fstate(id)];
+ A.innerHTML=`<div style="height:110px;background:#222 center/cover;background-image:url(${e(u.banner||'')})"></div><div class="p"><div class="row"><div class="av" style="width:72px;height:72px;margin-top:-40px;border:3px solid var(--bg);background-image:url(${e(u.photo||'')})"></div><div style="flex:1"><h3 data-u="${id}"></h3><div class="m" id="fc">${u.followers||0} pengikut · ${vs.length} video</div><div class="m">${e(u.bio||'')}</div></div>
+ ${own?'<button class="b g" onclick="go(\'setting\')">'+ic('settings',18)+'</button>':`<button class="b ${fo?'g':''}" id="fb" onclick="fol('${id}')">${fo?'Mengikuti':'Ikuti'}</button>`}</div>
+ ${own?'<div class="row" style="margin-top:10px"><button class="b g" onclick="edit(\'photo\')">Foto</button><button class="b g" onclick="edit(\'banner\')">Banner</button><button class="b g" onclick="edit(\'nick\')">Nama</button><button class="b g" onclick="edit(\'bio\')">Bio</button></div>':`<div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="b g" onclick="frAct('${id}')">${fl}</button><button class="b g" onclick="dmWith('${id}')">${ic('chat',16)} Pesan</button><button class="b g" onclick="blk('${id}')">${BL.has(id)?'Buka blokir':'Blokir'}</button><button class="b g" onclick="report('user','${id}')">Laporkan</button></div>`}</div>
+ <div class="p grid">${vs.map(card2).join('')}</div>`;who()}
+function img2b64(f,w,h){return new Promise(r=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;const k=Math.max(w/i.width,h/i.height);c.getContext('2d').drawImage(i,(w-i.width*k)/2,(h-i.height*k)/2,i.width*k,i.height*k);r(c.toDataURL('image/jpeg',.7))};i.src=URL.createObjectURL(f)})}
+async function edit(k){const me=auth.currentUser.uid,r=db.collection('users').doc(me);
+ if(k=='bio'){const b=prompt('Bio (maks 200 karakter)');if(b==null)return;await r.update({bio:b.trim().slice(0,200)});delete UC[me];return prof(me)}
+ if(k=='nick'){const n=prompt('Nama baru');if(!n)return;const nn=n.trim().slice(0,30);await r.update({nick:nn,nl:nn.toLowerCase()});delete UC[me];return prof(me)}
+ const i=document.createElement('input');i.type='file';i.accept='image/*';
+ i.onchange=async()=>{await r.update({[k]:await img2b64(i.files[0],k=='photo'?200:800,200)});delete UC[me];prof(me)};i.click()}
+
+// ---------- Chat (DM & grup) ----------
+async function findU(q){q=q.toLowerCase();const s=await db.collection('users').where('nl','>=',q).where('nl','<=',q+'\uf8ff').limit(10).get();return s.docs.map(d=>({id:d.id,...d.data()}))}
+async function pick(msg){const q=prompt(msg||'Cari nickname (awal nama, huruf persis)');if(!q)return;const r=(await findU(q.trim())).filter(u=>u.id!=auth.currentUser.uid);
+ if(!r.length){alert('Tidak ditemukan');return}
+ return r.length==1?r[0]:r[parseInt(prompt(r.map((u,i)=>(i+1)+'. '+u.nick).join('\n')))-1]}
+async function chats(){
+ const me=auth.currentUser.uid,s=await db.collection('chats').where('members','array-contains',me).get();
+ const cs=s.docs.map(d=>({id:d.id,...d.data()})).filter(c=>c.type!='dm'||!BL.has(c.members.find(x=>x!=me))).sort((a,b)=>(b.lastTs||0)-(a.lastTs||0));
+ A.innerHTML=`<div class="row p"><button class="b" onclick="newDM()">+ Chat</button><button class="b g" onclick="newGrp()">+ Grup</button><button class="b g" onclick="go('friends')">${ic('users',16)} Teman</button></div>`+(cs.map(c=>{const o=c.type=='dm'?c.members.find(x=>x!=me):'';
+  return`<div class="row p" style="cursor:pointer" onclick="go('chat','${c.id}')"><div class="av" ${o?`data-a="${o}"`:''}>${o?'':ic('users',18)}</div><div><b ${o?`data-u="${o}"`:''}>${o?'':e(c.name)}</b><div class="m">${e(c.last||'')}</div></div>${c.lastBy&&c.lastBy!=me&&c.lastTs>(+localStorage['seen_'+c.id]||0)?'<span style="margin-left:auto;width:10px;height:10px;border-radius:50%;background:var(--a)"></span>':''}</div>`}).join('')||'<p class="p m">Belum ada chat.</p>');who()}
+async function newDM(){const u=await pick();if(u)dmWith(u.id)}
+async function dmWith(o){const m=[auth.currentUser.uid,o].sort(),id=m.join('_'),r=db.collection('chats').doc(id);if(!(await r.get()).exists)await r.set({type:'dm',members:m,lastTs:Date.now(),last:''});go('chat',id)}
+async function newGrp(){const n=prompt('Nama grup');if(!n)return;const me=auth.currentUser.uid,r=await db.collection('chats').add({type:'group',name:n.trim().slice(0,40),owner:me,admins:[me],members:[me],lastTs:Date.now(),last:''});go('chat',r.id)}
+async function chat(id){localStorage['seen_'+id]=Date.now();CURCHAT=id;
+ const me=auth.currentUser.uid,cr=db.collection('chats').doc(id),c=(await cr.get()).data(),o=c.type=='dm'?c.members.find(x=>x!=me):'';
+ A.innerHTML=`<div class="row p" style="position:sticky;top:0;background:var(--bg);z-index:5"><button class="b g" onclick="go('chats')">${ic('back',18)}</button><b ${o?`data-u="${o}" onclick="go('prof','${o}')"`:''}>${o?'':e(c.name)}</b>${o?'':`<button class="b g" style="margin-left:auto" onclick="go('manage','${id}')">${ic('settings',16)} Anggota</button>`}</div><div id="ms" class="p" style="padding-bottom:80px"></div><div class="row p" style="position:fixed;bottom:50px;left:0;right:0;background:var(--bg)"><input id="mi" placeholder="Pesan…" onkeydown="if(event.key=='Enter')send('${id}')"><button class="b g" onclick="sendImg('${id}')">${ic('image',18)}</button><button class="b" onclick="send('${id}')">${ic('send',18)}</button></div>`;
+ who();
+ unsub=cr.collection('msgs').orderBy('t').limitToLast(100).onSnapshot(s=>{const b=$('#ms');if(!b)return;
+  b.innerHTML=s.docs.filter(d=>!BL.has(d.data().uid)).map(d=>{const m=d.data(),mine=m.uid==me;return`<div class="msg" style="display:flex;justify-content:${mine?'flex-end':'flex-start'};margin:6px 0"><div style="max-width:78%;padding:8px 12px;border-radius:14px;background:${mine?'var(--a)':'var(--c)'};color:${mine?'#fff':'var(--t)'}">${!mine&&c.type=='group'?`<div class="m" data-u="${m.uid}"></div>`:''}${m.img?`<img src="${e(m.img)}" style="max-width:100%;border-radius:10px;display:block;margin-bottom:4px">`:''}${e(m.text)}</div></div>`}).join('');who();window.scrollTo(0,document.body.scrollHeight)})}
+async function send(id){const i=$('#mi'),t=i.value.trim();if(!t)return;i.value='';const cr=db.collection('chats').doc(id);
+ await cr.collection('msgs').add({uid:auth.currentUser.uid,text:t.slice(0,1000),t:Date.now()});await cr.update({last:t.slice(0,60),lastTs:Date.now(),lastBy:auth.currentUser.uid})}
+async function manage(id){
+ const me=auth.currentUser.uid,c=(await db.collection('chats').doc(id).get()).data(),own=c.owner==me,adm=c.admins.includes(me);
+ A.innerHTML=`<div class="p"><button class="b g" onclick="go('chat','${id}')">${ic('back',18)}</button><h3 style="margin:10px 0">${e(c.name)}</h3>${adm?`<button class="b" onclick="addM('${id}')">+ Tambah anggota</button><button class="b g" onclick="renG('${id}')">Ganti nama</button>`:''}${own?'':`<button class="b g" onclick="leave('${id}')">Keluar grup</button>`}</div>`+c.members.map(m=>{const ow=m==c.owner,ad=c.admins.includes(m);
+  return`<div class="row p"><div class="av" data-a="${m}"></div><div style="flex:1"><b data-u="${m}"></b><div class="m">${ow?'Owner':ad?'Admin':'Member'}</div></div>${own&&!ow?`<button class="b g" onclick="setAdm('${id}','${m}',${!ad})">${ad?'Cabut admin':'Jadikan admin'}</button>`:''}${adm&&!ow&&m!=me&&(own||!ad)?`<button class="b" onclick="kick('${id}','${m}')">Kick</button>`:''}</div>`}).join('');who()}
+const fdocs=async()=>{const me=auth.currentUser.uid,[x,y]=await Promise.all([db.collection('friends').where('a','==',me).get(),db.collection('friends').where('b','==',me).get()]);return[...x.docs,...y.docs].map(d=>({id:d.id,...d.data()}))};
+async function fstate(o){const me=auth.currentUser.uid,d=await db.collection('friends').doc(fid(me,o)).get();if(!d.exists)return 0;const x=d.data();return x.s=='ok'?3:x.from==me?1:2}
+async function frAct(o){const me=auth.currentUser.uid,r=db.collection('friends').doc(fid(me,o)),st=await fstate(o);
+ if(st==0)await r.set({a:me<o?me:o,b:me<o?o:me,s:'p',from:me});else if(st==2)await r.update({s:'ok'});else{if(!confirm(st==3?'Hapus dari teman?':'Batalkan permintaan?'))return;await r.delete()}prof(o)}
+async function acc(o){await db.collection('friends').doc(fid(auth.currentUser.uid,o)).update({s:'ok'});friends()}
+async function friends(){
+ const me=auth.currentUser.uid,fs=await fdocs(),o=f=>f.a==me?f.b:f.a,rq=fs.filter(f=>f.s=='p'&&f.from!=me),ok=fs.filter(f=>f.s=='ok');
+ A.innerHTML=`<div class="p"><button class="b g" onclick="go('chats')">${ic('back',18)}</button> <b>Teman</b></div>`+(rq.length?'<div class="p m">Permintaan masuk</div>'+rq.map(f=>`<div class="row p"><div class="av" data-a="${o(f)}"></div><b data-u="${o(f)}" style="flex:1"></b><button class="b" onclick="acc('${o(f)}')">${ic('check',16)}</button></div>`).join(''):'')+'<div class="p m">Daftar teman ('+ok.length+')</div>'+(ok.map(f=>`<div class="row p"><div class="av" data-a="${o(f)}" onclick="go('prof','${o(f)}')"></div><b data-u="${o(f)}" style="flex:1"></b><button class="b g" onclick="dmWith('${o(f)}')">${ic('chat',16)}</button></div>`).join('')||'<p class="p m">Belum ada teman. Tambahkan lewat profil seseorang.</p>');who()}
+async function addM(id){
+ const me=auth.currentUser.uid,c=(await db.collection('chats').doc(id).get()).data(),fs=await fdocs(),ok=fs.filter(f=>f.s=='ok').map(f=>f.a==me?f.b:f.a).filter(u=>!c.members.includes(u));
+ A.innerHTML=`<div class="p"><button class="b g" onclick="go('manage','${id}')">${ic('back',18)}</button> <b>Tambah teman ke grup</b></div>`+(ok.map(u=>`<div class="row p"><div class="av" data-a="${u}"></div><b data-u="${u}" style="flex:1"></b><button class="b" onclick="addOne('${id}','${u}')">${ic('plus',16)}</button></div>`).join('')||'<p class="p m">Tidak ada teman yang bisa ditambahkan. Berteman dulu lewat profil.</p>');who()}
+async function addOne(id,u){await db.collection('chats').doc(id).update({members:FV.arrayUnion(u)});addM(id)}
+// ---------- Pencarian ----------
+function search(q){A.innerHTML=`<div class="row p" style="position:sticky;top:0;background:var(--bg);z-index:5"><button class="b g" onclick="go('home')">${ic('back',18)}</button><input id="sq" placeholder="Cari akun, video, atau #hashtag" value="${e(q||'')}" onkeydown="if(event.key=='Enter')dos()"><button class="b" onclick="dos()">${ic('search',18)}</button></div><div id="sr"></div>`;if(q)dos()}
+async function dos(){const q=$('#sq').value.trim().toLowerCase();if(!q)return;$('#sr').innerHTML='<div class="sp"></div>';let h;
+ if(q[0]=='#'){const t=await db.collection('videos').where('tags','array-contains',q.slice(1)).limit(30).get();h=t.docs.map(d=>card({id:d.id,...d.data()})).join('')||'<p class="p m">Tidak ada video.</p>'}
+ else{const[u,v]=await Promise.all([db.collection('users').where('nl','>=',q).where('nl','<=',q+'\uf8ff').limit(10).get(),db.collection('videos').where('tl','>=',q).where('tl','<=',q+'\uf8ff').limit(20).get()]);
+  h=u.docs.map(d=>`<div class="row p" style="cursor:pointer" onclick="go('prof','${d.id}')"><div class="av" data-a="${d.id}"></div><b data-u="${d.id}"></b></div>`).join('')+v.docs.map(d=>card({id:d.id,...d.data()})).join('')||'<p class="p m">Tidak ditemukan.</p>'}
+ $('#sr').innerHTML=h;who()}
+async function kick(id,m){await db.collection('chats').doc(id).update({members:FV.arrayRemove(m),admins:FV.arrayRemove(m)});manage(id)}
+async function setAdm(id,m,on){await db.collection('chats').doc(id).update({admins:on?FV.arrayUnion(m):FV.arrayRemove(m)});manage(id)}
+
+// ---------- Tambahan ----------
+async function viewed(id){const me=auth.currentUser.uid;let h=JSON.parse(localStorage.hist||'[]').filter(x=>x!=id);h.unshift(id);localStorage.hist=JSON.stringify(h.slice(0,30));
+ try{const r=db.collection('videos').doc(id),sn=r.collection('seen').doc(me);if((await sn.get()).exists)return;const b=db.batch();b.set(sn,{t:Date.now()});b.update(r,{views:FV.increment(1)});await b.commit()}catch{}}
+async function hist(){A.innerHTML='<div class="sp"></div>';const vs=[];
+ for(const id of JSON.parse(localStorage.hist||'[]').slice(0,20)){const d=await db.collection('videos').doc(id).get();if(d.exists)vs.push({id,...d.data()})}
+ A.innerHTML=`<div class="p"><button class="b g" onclick="go('setting')">${ic('back',18)}</button> <b>Riwayat tonton</b></div>`+(vs.map(card).join('')||'<p class="p m">Belum ada riwayat.</p>');who()}
+function img2s(f,m){return new Promise(r=>{const i=new Image();i.onload=()=>{const k=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.6))};i.src=URL.createObjectURL(f)})}
+async function sendImg(id){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=async()=>{const cr=db.collection('chats').doc(id);await cr.collection('msgs').add({uid:auth.currentUser.uid,text:'',img:await img2s(i.files[0],800),t:Date.now()});await cr.update({last:'Foto',lastTs:Date.now(),lastBy:auth.currentUser.uid})};i.click()}
+function watchChats(me){if(UNCH)UNCH();UNCH=db.collection('chats').where('members','array-contains',me).onSnapshot(s=>s.docChanges().forEach(async c=>{const d=c.doc.data();
+ if(c.type!='modified'||!d.lastBy||d.lastBy==me||d.lastTs<NT||CURCHAT==c.doc.id||BL.has(d.lastBy))return;
+ $('nav [data-v=chats]').classList.add('dot');
+ if('Notification' in window&&Notification.permission=='granted')new Notification((await gu(d.lastBy)).nick,{body:d.last||'Pesan baru'})}))}
+function askNotif(){if(!('Notification' in window))return alert('Browser tidak mendukung notifikasi');Notification.requestPermission().then(p=>alert(p=='granted'?'Notifikasi aktif (muncul saat aplikasi terbuka)':'Notifikasi ditolak'))}
+async function leave(id){if(!confirm('Keluar dari grup?'))return;const me=auth.currentUser.uid;await db.collection('chats').doc(id).update({members:FV.arrayRemove(me),admins:FV.arrayRemove(me)});go('chats')}
+async function renG(id){const n=prompt('Nama grup baru');if(!n)return;await db.collection('chats').doc(id).update({name:n.trim().slice(0,40)});manage(id)}
+async function blk(o){const me=auth.currentUser.uid,r=db.collection('blocks').doc(me+'_'+o);
+ if(BL.has(o)){await r.delete();BL.delete(o)}else{if(!confirm('Blokir akun ini? Video dan pesannya akan disembunyikan.'))return;await r.set({a:me,b:o});BL.add(o)}prof(o)}
+async function report(type,target){const r=prompt('Alasan laporan (maks 300 karakter)');if(!r)return;await db.collection('reports').add({by:auth.currentUser.uid,type,target,reason:r.trim().slice(0,300),t:Date.now()});alert('Laporan terkirim. Terima kasih.')}
+async function reps(){A.innerHTML='<div class="sp"></div>';const s=await db.collection('reports').orderBy('t','desc').limit(50).get();
+ A.innerHTML=`<div class="p"><button class="b g" onclick="go('setting')">${ic('back',18)}</button> <b>Laporan masuk</b></div>`+(s.docs.map(d=>{const x=d.data();return`<div class="p"><div class="m">${e(x.type)} · <span data-u="${x.by}"></span></div><div>${e(x.reason)}</div><div class="row" style="margin-top:6px"><button class="b g" data-t="${e(x.target)}" onclick="go('${x.type=='video'?'watch':'prof'}',this.dataset.t)">Buka</button><button class="b g" data-d="${d.id}" onclick="rdel(this.dataset.d)">${ic('trash',14)}</button></div></div>`}).join('')||'<p class="p m">Tidak ada laporan.</p>');who()}
+async function rdel(id){await db.collection('reports').doc(id).delete();reps()}
+
+// ---------- Pengaturan & info ----------
+function setting(){const r=localStorage.res||'720';A.innerHTML=`<div class="p"><h3>Pengaturan</h3><label class="m">Resolusi video</label><select onchange="localStorage.res=this.value"><option value="360" ${r==360?'selected':''}>360p (hemat kuota)</option><option value="720" ${r==720?'selected':''}>720p</option><option value="1080" ${r==1080?'selected':''}>1080p (jika tersedia)</option></select><label class="m">Tema</label><select onchange="localStorage.th=this.value;document.documentElement.dataset.th=this.value"><option value="dark" ${localStorage.th!='light'?'selected':''}>Gelap (lembut)</option><option value="light" ${localStorage.th=='light'?'selected':''}>Putih</option></select><button class="b g" style="margin-top:14px;width:100%" onclick="go('hist')">Riwayat tonton</button><button class="b g" style="margin-top:8px;width:100%" onclick="askNotif()">Aktifkan notifikasi chat</button>${ISADM?`<button class="b g" style="margin-top:8px;width:100%" onclick="go('reps')">Laporan masuk</button>`:''}<button class="b g" style="margin:8px 0 14px;width:100%" onclick="go('info')">Info aplikasi</button><button class="b" style="width:100%" onclick="auth.signOut()">Keluar</button></div>`}
+function info(){A.innerHTML=`<div class="p"><h3>Info Aplikasi</h3><p>Owner: Leo, Aldric</p><p>Developer: Aldric</p><p>Admin: Leo, Aldric</p><p class="m" style="margin-top:12px">Tanpa iklan. Pengunggah tidak dibayar.</p></div>`}
+</script></body></html>
