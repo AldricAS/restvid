@@ -5,6 +5,7 @@ const fs = require('fs'), crypto = require('crypto');
 
 admin.initializeApp({ credential: admin.credential.cert(require('./serviceAccount.json')) });
 const db = admin.firestore();
+const ADM = ['adelardsaputraaldric@gmail.com', 'pelangganmyrepublicair@gmail.com']; // admin (email Google terverifikasi)
 
 const DIR = '/var/www/videos', BASE = 'https://video.aldx.my.id/v/', TMP = '/tmp/up';
 const MAX_SHORT = 60, MAX_LONG = 900, PER_HOUR = 10, MIN_FREE = 1e9; // detik, detik, upload/jam, byte
@@ -34,6 +35,8 @@ app.post('/api/upload', async (req, res) => {
   const u = await who(req, res); if (!u) return;
   const now = Date.now(), h = (hits[u.uid] = (hits[u.uid] || []).filter(t => now - t < 36e5));
   if (h.length >= PER_HOUR) return res.status(429).send('Batas ' + PER_HOUR + ' upload per jam');
+  const ud = await db.collection('users').doc(u.uid).get();
+  if (ud.exists && ud.data().ban) return res.status(403).send('Akun dibanned');
   const st = fs.statfsSync('/');
   if (st.bavail * st.bsize < MIN_FREE) return res.status(507).send('Penyimpanan server hampir penuh');
 
@@ -74,7 +77,7 @@ app.post('/api/delete', async (req, res) => {
   const ref = db.collection('videos').doc(id), d = await ref.get();
   if (!d.exists) return res.send('ok');
   let adm = false;
-  try { adm = ((await db.doc('config/roles').get()).data().admins || []).includes(u.uid); } catch {}
+  adm = !!u.email_verified && ADM.includes(u.email);
   if (d.data().uid !== u.uid && !adm) return res.status(403).send('Bukan videomu');
   for (const x of [...Object.values(d.data().urls || {}), d.data().thumb]) {
     const n = String(x || '').split('/v/')[1];
